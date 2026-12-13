@@ -1,0 +1,175 @@
+<div align="center">
+
+# Awesome Astra & Gemini Games
+
+**A curated, community-driven list of the most viral games built with OpenAI's GPT Astra (3D) and Google's Gemini (2D).**
+
+> A collaborative companion to the classic [awesome](https://github.com/sindresorhus/awesome) series — focused on the new wave of AI-generated games that took the internet by storm in 2025–2026.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](CONTRIBUTING.md)
+[![Made with ❤️](https://img.shields.io/badge/made%20with-❤️-red.svg)](#)
+
+</div>
+
+## Contents
+
+- [What is this?](#what-is-this)
+- [The models](#the-models)
+- [🔥 3D Games — Built with Astra](#-3d-games--built-with-astra)
+  - [Most viral](#most-viral)
+  - [More Astra 3D games](#more-astra-3d-games)
+  - [Astra + professional tools](#astra--professional-tools)
+- [⚡ 2D Games — Built with Gemini](#-2d-games--built-with-gemini)
+  - [Most viral](#most-viral-1)
+  - [More Gemini 2D games](#more-gemini-2d-games)
+  - [Gemini as in-game AI](#gemini-as-in-game-ai)
+- [🧰 Tools & platforms](#-tools--platforms)
+- [How were these made?](#how-were-these-made)
+- [Contributing](#contributing)
+- [Disclaimer](#disclaimer)
+- [License](#license)
+
+## What is this?
+
+In late 2025 and throughout 2026, two AI models quietly kicked off a gold rush in AI game development:
+
+- **GPT Astra** (OpenAI, GPT-6 / 6.2 / 6.3) proved it can drive professional 3D pipelines — scripting Blender, building scenes in Unreal Engine 5, and shipping fully playable browser games in Three.js, sometimes in under an hour and from a single prompt.
+- **Gemini** (Google, especially Gemini 3 / 4 "Neon" & "Argon") became the go-to engine for 2D browser games and creative mini-games — from one-shot Snake clones to an AI-powered "4399" arcade that spread like wildfire.
+
+This repo collects **the hottest, most representative examples** of each, with playable links, the creator behind them, and a note on how the model was actually used. It's meant to be a starting point for anyone studying what these models can really do — and a living archive of a fast-moving moment in AI game dev.
+
+> ⭐ **Star this repo** if you find it useful, and [contribute](#contributing) a game we missed.
+
+## The models
+
+| Model | Vendor | Known for in games | Typical stack |
+| --- | --- | --- | --- |
+| **GPT-6 / 6.2 / 6.3 Astra** | OpenAI | 3D games, Blender scripting, UE5 scenes, complex browser games | Three.js, Unreal Engine 5, Blender, Tripo, Codex, Persistent mode |
+| **Gemini 3 / 4 (Neon, Argon)** | Google | 2D browser games, pixel art, puzzle & arcade mini-games, in-game AI | HTML5 Canvas, p5.js, Three.js, Google AI Studio, Antigravity, Gemini CLI |
+
+---
+
+## 🔥 3D Games — Built with Astra
+
+Games below are ordered roughly by virality / impact. "Built with Astra" means the model wrote the code (usually via Codex) and frequently drove the 3D asset pipeline too.
+
+### Most viral
+
+| Game | Creator | What it is | How Astra was used | Play |
+| --- | --- | --- | --- | --- |
+| **Vespers of the Drowned** | [@TokenGremlin](https://x.com/TokenGremlin) | Third-person dark-fantasy soulslike in the vein of *Elden Ring* — flooded cathedral, three blue flames, a boss. A single 9.3 MB page. | Built from scratch in **under an hour** using ~2% of a $200 Pro quota; zero external assets — every model procedural, characters with 56-bone skeletons and a 35-bone cape. Post passed **60k views in ~2h**. | [Play](https://vespers-requiem.tokengremlin.chatgpt.site/) · [Write-up](https://neongamewall.com/game/vespers-of-the-drowned) |
+| **Cyberpunk City (UE5)** | [@xikhar (Shikhar)](https://x.com/xikhar) | A dense *Cyberpunk 2077*-style city in Unreal Engine 5 — skyscrapers, neon, vehicles, third-person character, wet night streets. | Built in **~12 hours** with Astra + UE5 + Blender + fal; character via Tripo, remaining assets in Blender. The demo passed **1.3M views in hours**. | [News](https://www.3dmgame.com/news/202612/3963121.html) |
+| **Aftershock** | [@mattshumer](https://x.com/mattshumer) | First-person city-destruction sandbox — rocket launchers, collapsing towers, grappling hook, multiplayer rooms. | "One-shotted"; the prompt asked Astra to compare the result to real demolition footage and iterate until it matched. Continued updates (maps, multiplayer) also credited to Astra. Built on Spawn. | [Play](https://www.spawn.co/@mattshumer/aftershock) |
+| **Keyboard Skies** | [@kevin_t_ngo](https://x.com/kevin_t_ngo) | 3D parkour across 15 lanes of a giant floating mechanical keyboard as a little courier bunny. | Built with Astra 6.3 + fal in about **2h05m** (prompt → game + trailer). Three.js, open source. | [Play](https://kevintngo.github.io/keyboard-skies/) |
+| **Fall Guys–style obstacle course** | Matthew Berman | An interactive, playable Fall Guys-like party game with working level mechanics and browser play. | Fully generated by Astra — level mechanics, character interaction, browser runtime. | [Source](https://pdf.dfcfw.com/pdf/H3_AP202609221829761794_1.pdf) |
+
+### More Astra 3D games
+
+| Game | Creator | What it is | Notes | Play |
+| --- | --- | --- | --- | --- |
+| **Galewatch Atlántico** | [@TokenGremlin](https://x.com/TokenGremlin) | North-Atlantic storm survival on a ship deck. | GPT-6.2 Astra; Blender simulation → single self-contained HTML. | [Play](https://neongamewall.com/) |
+| **Black Mass** | [@Dimillian](https://x.com/Dimillian) | Doom-style 3D boomer shooter built end-to-end. | Astra via Codex. | [Details](https://tryaigame.com/made-with/gpt) |
+| **DUST FRONT** | [@mustafaakin](https://x.com/mustafaakin) | Single-player RTS — 6 factions, 4 battlefields, base building. | Built in ~40 prompts; assets via Blender MCP. | [Play](https://dust-front.mustafaakin.dev/) |
+| **PaperRoute** | [@builtbysketch](https://x.com/builtbysketch) | *Paperboy*-inspired delivery game across a 7-day week. | ~39 tracked hours / 11 days, ~$2,175; Blender + Meshy assets. | [Play](https://www.paperroute.lol/) |
+| **Hit & Run in the Browser** | [@CtrlAltDwayne](https://x.com/CtrlAltDwayne) | A browser rebuild of *The Simpsons: Hit & Run* — driving, story missions, 7 levels. | Three.js; assets converted from the PS2 disc; open source. | [Play](https://vheissu.github.io/hit-and-run-web/) |
+| **STORM RACE** | [@BubuStd](https://x.com/BubuStd) | Mini 4WD racing with dynamic weather (dry / rain / storm). | Three.js, inspired by *Let's & Go!!*. | [Play](https://storm-race.vercel.app/) |
+| **Zork: The Great Underground Empire** | [@emollick](https://x.com/emollick) | First-person 3D adaptation of the classic text adventure. | Three.js, WebGL2, open source. | [Play](https://zork-underground-empire.netlify.app/) |
+| **u/NIVERSE — Orbital Duel** | [@hayashimon1](https://x.com/hayashimon1) | Neon-arena mech duel — boost, lock-on, guided missiles. | GPT-6 Astra, browser. | [Play](https://universe-duel.vercel.app/) |
+| **Tidebloom Rally** | [@superalesha](https://x.com/superalesha) | Colorful kart racing on an ocean causeway, 6 racers, 3 laps. | Astra "solo build" used as a benchmark; Three.js, open source. | [Play](https://bench-portal.pages.dev/games/kart-astra-solo/) |
+| **Dusk Patrol** | [@Densitylucky](https://x.com/Densitylucky) | Free-flight jet toy over autumn lakes and snow peaks. | Astra version cost ~$10; entire game **143 KB** of pure code. | [Details](https://tryaigame.com/made-with/gpt#dusk-patrol) |
+| **10v10 Halo-style FPS prototype** | Halfdan | A single-prompt 10v10 multiplayer FPS prototype. | Astra + Tesana Game Maker, one prompt. | [Source](https://pdf.dfcfw.com/pdf/H3_AP202609221829761794_1.pdf) |
+| **Minecraft-like sandbox** | various | A one-shot generated block world with city streets, vehicle collision physics and building destruction. | Single generation produced a surprisingly playable clone. | [Source](https://news.qq.com/rain/a/20261213A075UQ00) |
+
+### Astra + professional tools
+
+- **Playbot (Playco)** — an AI game-dev environment built on Astra that connects directly to **Unity and Godot**, letting the model edit scenes, playtest, verify and iterate inside existing engines. [Source](https://pdf.dfcfw.com/pdf/H3_AP202609221829761794_1.pdf)
+- **Sutro Baths reconstruction** — [@SharifShameem](https://x.com/SharifShameem) had Astra find architectural drawings and hundreds of archival photos, then model the burned-down 1966 San Francisco bathhouse in Blender, comparing against photos and correcting as it went.
+- **Crystal Palace reconstruction** — OpenAI's Thomas Ricouard rebuilt the demolished London Crystal Palace the same way. ([Write-up](https://gigazines.net/post/gpt-6-astra-showcases-impressive-3d-modeling-skills-as-users-create-blender-art-with-simple-prompts))
+- **Interactive 3D house / demo home** — Thomas Ricouard went from room layout → Blender model → Cycles render → a walkable UE5 house with working doors, all from short prompts.
+- **Furniture 3D configurator & ice-cream e-commerce** — official demos: drag a dimension slider and the 3D model, measurements and price update live; switch flavors and the whole page palette shifts.
+
+---
+
+## ⚡ 2D Games — Built with Gemini
+
+Gemini's sweet spot is **2D browser games**: Canvas / p5.js / single-file HTML, generated in seconds from a prompt, plus a growing role as the "brain" inside games.
+
+### Most viral
+
+| Game | Creator | What it is | How Gemini was used | Play |
+| --- | --- | --- | --- | --- |
+| **AI "4399" mini-game site** | [@GoogleLabs community](https://x.com/GoogleLabs) | A rapidly growing site of AI-generated mini-games — Pac-Man on a 3D planet, 90s theme park, LEGO world, auto-running minimal games, and more. | Gemini 3 Pro generated each game from a single prompt — an entire arcade of playable mini-games. | [Coverage](https://thepaper.cn/newsDetail_forward_32005576) |
+| **SUPERSNAKES** | [u/RealMrBoon](https://jayvanzyl.me/author/u-realmrboon-2/) | An *Agar.io*-style snake game with power-ups, a boss snake you must shoot, skins and unlocks. | Vibe-coded with Gemini 3 Pro (+ a bit of Claude) via Google Antigravity, in 3–4 weeks — by a dad and his 8-year-old son. | [Play](https://supersnakes.io/) |
+| **Retro pixel handheld console** | [@ctrlz526](https://github.com/ctrlz526) | A single-file retro console: Snake + falling-block match-3, with boot sounds, high scores and Vercel-ready deploy. | One prompt to Gemini 3 Pro produced ~90% complete code; deployed as a static site. | [Play](https://ctrlz526.github.io/gemini3_try/) |
+| **Pet Card Generator / 我家孩子卡牌** | Google × Magical Lovely (Nōda Crystal) | Upload a pet photo → Gemini generates a collectible trading card and story. | Gemini image + narrative generation; hit **1.3M visits and 400k cards on day one**, trending on X. | [Source](https://finance.sina.com.cn/roll/2026-09-30/doc-initqkpm5812643.shtml) |
+| **Volley voice-AI dungeon crawler** | [Volley](https://ai.google.dev/showcase/volley-2) | Audio-first dungeon adventure where every character is AI-driven and visuals are generated on the fly. | Gemini 2.5 Pro for game logic, coding & narrative; Gemini 2.0 Flash + Veo 2 for visuals; Imagen 3 for characters. | [Showcase](https://ai.google.dev/showcase/volley-2) |
+
+### More Gemini 2D games
+
+| Game | Creator | What it is | How Gemini was used | Play |
+| --- | --- | --- | --- | --- |
+| **Cloud Crush** | [Google Cloud Platform](https://github.com/GoogleCloudPlatform) | Match-3 with a timed high score and special "Gemini" gems. | Built with **Gemini CLI**; complete Go/WASM project + official codelab. | [Source](https://github.com/GoogleCloudPlatform) · [Codelab](https://codelabs.developers.google.com/) |
+| **2D Snake (one file)** | [@djmbdev](https://github.com/djmbdev) | Modern glowing Snake in a single HTML file, with difficulty, wrap-around, localStorage. | One-shot engineered prompt to Gemini. | [Play](http://togithub.com/djmbdev/lifewood-2d-minigame) |
+| **SUPERSNAKES** | [/u/RealMrBoon](https://jayvanzyl.me/author/u-realmrboon-2/) | An .io snake game with power-ups, boss snakes (kill with a gun), unlockable skins. | Father + son with Gemini 3 Pro in Antigravity, ~3–4 weeks. | [Play](https://supersnakes.io/) |
+| **lifewood 2D minigame** | djmbdev (intern) | Single-file 2D arcade game built during an internship. | Gemini one-shot prompt + prompt engineering. | [Source](https://github.com/djmbdev/lifewood-2d-minigame) |
+| **Pillowfort gallery games** | Google Labs + ustwo (Monument Valley) | A curated gallery of playable 2D/3D games made in Google's Gemini-powered canvas. | Gemini 4 series; circle-to-edit, remix and one-click publish. | [Explore](https://labs.google.com/pillowfort/) |
+| **"Dawn Reunion" (破晓的重逢)** | Kingfisher | A fan-made otome game with switchable scenes and interactive objects. | 0-experience creator built it over 2 months with Gemini (then Claude) + Cursor. | [Article](https://news.qq.com/rain/a/20260329A03PF200) |
+
+### Gemini as in-game AI
+
+These use Gemini not to *write* the game, but to *power* it — NPC dialogue, memory, or content generation.
+
+| Game | Creator | Gemini's role | Platform |
+| --- | --- | --- | --- |
+| **AI Roguelite** | Max Loh | Google Gemini generates locations, NPCs, enemies, items and recipes on the fly. | [Steam](https://store.steampowered.com/app/1889620/) |
+| **Detective Sherlock: Shadow Stalker** | Gamercury | Gemini + GPT drive free-form dialogue — NPCs remember what you said, lie, and break under pressure. | [Steam](https://store.steampowered.com/app/3561740/) |
+| **AI2U: With You 'Til The End** | AlterStaff Inc. | Gemini LLM + Azure OpenAI drive character reactions in an escape-room narrative. | [Steam](https://store.steampowered.com/app/2880730/) |
+| **Wolfcha** | oil-oil | Gemini 3.5 Flash Lite + DeepSeek drive AI players with distinct personalities and memory in a Werewolf game. | [Play](https://wolf-cha.com/) |
+| **Project Genie** | Google Labs | Genie 3 generates explorable worlds in real time from text/images/Street View. | [Try](https://labs.google/projectgenie) |
+
+---
+
+## 🧰 Tools & platforms
+
+The ecosystem that made these possible:
+
+- **[Codex](https://openai.com/codex/)** — OpenAI's coding agent; the main vehicle for Astra-authored games. Its **Persistent mode** can run up to 24h, self-testing and iterating.
+- **[Blender MCP](https://github.com/ahujasid/blender-mcp)** — lets the model script Blender for procedural 3D assets, scenes and renders.
+- **[Tripo / Meshy](https://www.tripo3d.ai/)** — AI text/image-to-3D asset generation, frequently used for characters.
+- **[Three.js](https://threejs.org/)** — the browser 3D engine behind the majority of these games; games ship as a single small page.
+- **[Unreal Engine 5](https://www.unrealengine.com/)** — used for the higher-fidelity Astra 3D scenes (e.g. the cyberpunk city).
+- **[Google AI Studio](https://aistudio.google.com/)** — build and run Gemini apps/games in the browser.
+- **[Google Antigravity](https://antigravity.google/)** — Google's agentic dev platform; its "Swarm" feature powers several Gemini 4 games.
+- **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** — terminal agent used to build games like Cloud Crush.
+- **[Pillowfort](https://labs.google.com/pillowfort/)** — Google Labs' Gemini-powered game canvas; describe or draw your game, circle-to-edit, one-click publish.
+
+## How were these made?
+
+Two distinct paths emerged for 3D content:
+
+1. **World models** (e.g. World Labs' Atlas, Genie 3) — neural networks directly generate and simulate interactive environments.
+2. **General agents + professional tools** (Astra, Gemini) — the model writes code and calls Blender / UE5 / Three.js to build explicit 3D geometry, scenes and logic. This is the route nearly every game in this list took: it keeps the output controllable, editable and shippable as a small web page.
+
+For 2D, the barrier is even lower: a single well-engineered prompt to Gemini produces a self-contained HTML game (Canvas, p5.js, or vanilla JS), often deployable to GitHub Pages or Vercel in minutes.
+
+## Contributing
+
+Contributions are very welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
+
+In short:
+
+1. The game must be **actually made with GPT Astra (3D) or Gemini (2D)** — ideally with a creator statement / source.
+2. Add it to the right table with: name, creator (and link), one-line description, how the model was used, and a playable/source link.
+3. Prefer viral / high-quality / representative examples. One entry per game.
+4. Open a PR. Keep the format consistent.
+
+## Disclaimer
+
+This list is an independent, community-curated archive. Links and popularity figures reflect what was publicly reported at the time of writing (late 2025 – Dec 2026); games may be unavailable or moved. Inclusion is not endorsement, and we are not affiliated with OpenAI or Google. Model names and version details follow public reporting and may evolve.
+
+## License
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Released under the [MIT License](LICENSE). © Awesome Astra & Gemini Games contributors.
